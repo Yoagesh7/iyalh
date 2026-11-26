@@ -172,10 +172,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    const getZoomFactor = () => {
+      return parseFloat(getComputedStyle(document.body).zoom) || 1;
+    };
+
     const updateCoords = (e) => {
       const rect = revealWrap.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
+      const z = getZoomFactor();
+      targetX = (e.clientX - rect.left) / z;
+      targetY = (e.clientY - rect.top) / z;
     };
 
     revealWrap.addEventListener('mouseenter', (e) => {
@@ -210,8 +215,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.touches && e.touches[0]) {
         targetR = maxRadius;
         const rect = revealWrap.getBoundingClientRect();
-        targetX = e.touches[0].clientX - rect.left;
-        targetY = e.touches[0].clientY - rect.top;
+        const z = getZoomFactor();
+        targetX = (e.touches[0].clientX - rect.left) / z;
+        targetY = (e.touches[0].clientY - rect.top) / z;
         mouseX = targetX;
         mouseY = targetY;
         cx = targetX;
@@ -225,8 +231,9 @@ document.addEventListener('DOMContentLoaded', () => {
     revealWrap.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches[0]) {
         const rect = revealWrap.getBoundingClientRect();
-        targetX = e.touches[0].clientX - rect.left;
-        targetY = e.touches[0].clientY - rect.top;
+        const z = getZoomFactor();
+        targetX = (e.touches[0].clientX - rect.left) / z;
+        targetY = (e.touches[0].clientY - rect.top) / z;
       }
     }, { passive: true });
 

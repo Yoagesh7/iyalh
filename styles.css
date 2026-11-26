@@ -41,6 +41,7 @@ body {
   color: var(--ink);
   line-height: 1.55;
   overflow-x: hidden;
+  zoom: 1.2;
 }
 
 a {
@@ -1020,6 +1021,10 @@ button {
 }
 
 @media (max-width: 720px) {
+  body {
+    zoom: 1;
+  }
+
   .studio-nav,
   .header-cta .btn {
     display: none;
