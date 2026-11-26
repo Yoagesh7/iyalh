@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let prevCy = -500;
     let currentR = 0;
     let targetR = 0;
-    const maxRadius = 240; // BIG circle radius as requested
+    const maxRadius = 205; // Refined jelly circle radius
 
     // 8-point organic Jelly Blob simulation
     const numPoints = 8;
