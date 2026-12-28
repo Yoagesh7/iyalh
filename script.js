@@ -36,17 +36,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealItems.forEach(item => item.classList.add('is-visible'));
 }
 
-const heroArt = document.querySelector('.hero-art');
-const planet = document.querySelector('.planet');
-if (heroArt && planet && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  heroArt.addEventListener('pointermove', event => {
-    const bounds = planet.getBoundingClientRect();
-    const distance = Math.hypot(event.clientX - (bounds.left + bounds.width / 2), event.clientY - (bounds.top + bounds.height / 2));
-    heroArt.classList.toggle('planet-dip', distance < bounds.width * .72);
-  });
-  heroArt.addEventListener('pointerleave', () => heroArt.classList.remove('planet-dip'));
-}
-
 const scrollProgress = document.querySelector('.scroll-progress');
 if (scrollProgress) {
   let progressFrame = 0;
@@ -63,4 +52,22 @@ if (scrollProgress) {
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   window.addEventListener('resize', updateScrollProgress);
   updateScrollProgress();
+}
+
+// Saturn ring: slide the words along the top and bottom arcs of the ring.
+const wordRings = [...document.querySelectorAll('.planet-ring text')].map(text => {
+  const path = text.querySelector('textPath');
+  const track = document.querySelector(path.getAttribute('href'));
+  const length = track.getTotalLength();
+  text.setAttribute('textLength', (length * 2).toFixed(1));
+  return { path, length };
+});
+if (wordRings.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const started = performance.now();
+  const driftWords = now => {
+    const travelled = ((now - started) / 1000) * 40;
+    wordRings.forEach(ring => ring.path.setAttribute('startOffset', (travelled % ring.length).toFixed(1)));
+    requestAnimationFrame(driftWords);
+  };
+  requestAnimationFrame(driftWords);
 }
