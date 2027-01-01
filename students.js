@@ -1,26 +1,29 @@
 const campusForm = document.querySelector('#campus-form');
 const campusStatus = document.querySelector('#campus-form-status');
-
 document.querySelectorAll('[data-select]').forEach(link => {
   link.addEventListener('click', () => {
     const choice = campusForm?.querySelector(`input[name="path"][value="${link.dataset.select === 'club' ? 'Student Club' : 'Student Ambassador'}"]`);
     if (choice) choice.checked = true;
   });
 });
-
-campusForm?.addEventListener('submit', event => {
+const registrationEndpoint = 'https://docs.google.com/forms/d/e/1FAIpQLScAcWOiVgpHqNbjIVPpxASqLdDJHD14l1EAHruIp14N53eZ5g/formResponse';
+const registrationFields = {name:'1206730729', email:'2050609727', college:'292911487', year:'542681172', path:'2107422093', about:'1959138514'};
+campusForm?.addEventListener('submit', async event => {
   event.preventDefault();
   if (!campusForm.reportValidity()) return;
-  const data = new FormData(campusForm);
-  const subject = `iyalh Campus application — ${data.get('path')}`;
-  const body = [
-    `Name: ${data.get('name')}`,
-    `Email: ${data.get('email')}`,
-    `College / university: ${data.get('college')}`,
-    `Year of study: ${data.get('year')}`,
-    `Applying for: ${data.get('path')}`,
-    `About: ${data.get('about') || '(not provided)'}`
-  ].join('\n');
-  campusStatus.textContent = 'Opening your email app with the application details. Send the email to complete your application.';
-  window.location.href = `mailto:iyalh4@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const button = campusForm.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  const values = new FormData(campusForm);
+  const body = new URLSearchParams();
+  Object.entries(registrationFields).forEach(([field,id])=>body.set(`entry.${id}`, String(values.get(field) || '').trim()));
+  button.disabled = true;
+  campusStatus.textContent = 'Sending your application…';
+  try {
+    await fetch(registrationEndpoint, {method:'POST', mode:'no-cors', body, signal:AbortSignal.timeout(20000)});
+    campusForm.classList.add('is-complete');
+    campusForm.innerHTML = '<div class="registration-success-icon" aria-hidden="true">★</div><h3>Quest accepted!</h3><p>Your registration request was sent. Delivery cannot be verified automatically; contact iyalh4@gmail.com if you need to confirm receipt.</p><a class="button button-orange" href="#roadmap">Explore the roadmap ↗</a>';
+  } catch (error) {
+    campusStatus.textContent = 'We couldn’t confirm delivery. Your details are still here. Check your connection before trying again.';
+    button.disabled = false;
+  }
 });

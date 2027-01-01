@@ -207,6 +207,22 @@
 .campus-body .campus-submit{justify-self:start;border:0;cursor:pointer;margin-top:4px}
 .campus-body .campus-submit:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(243,239,232,.22)}
 .campus-body .campus-form-status{min-height:22px;margin:0;color:var(--orange);font:8px/1.8 var(--px)}
+.campus-body .campus-form{position:relative;padding:clamp(20px,3vw,38px);border:3px solid var(--orange);background:linear-gradient(135deg,#241b15 0%,#171411 70%);box-shadow:8px 8px 0 #080706,12px 12px 0 rgba(255,101,8,.22)}
+.campus-body .campus-form:before{content:"PLAYER REGISTRATION / NEW GAME";display:block;padding:0 0 18px;margin-bottom:4px;border-bottom:2px dashed var(--edge);color:var(--orange);font:8px/1.7 var(--px)}
+.campus-body .campus-form>label,.campus-body .campus-form-row>label{gap:8px}
+.campus-body .campus-form input:not([type=radio]),.campus-body .campus-form select,.campus-body .campus-form textarea{box-shadow:3px 3px 0 #080706}
+.campus-body .campus-form fieldset{display:grid;grid-template-columns:1fr 1fr}
+.campus-body .campus-form .radio-choice span{height:100%;font:8px/1.7 var(--px);text-align:center}
+.campus-body .campus-submit{width:100%;justify-content:space-between;padding:19px 20px}
+.campus-body .registration-privacy{margin:0;color:#a8a39b;font:13px/1.5 var(--pxd)}
+.campus-body .campus-form-status{font-size:8px;line-height:2}
+.campus-body .campus-form.is-complete{display:grid;min-height:500px;align-content:center;text-align:center;gap:20px;border-color:#c3d891;background:linear-gradient(135deg,#22251b,#151411)}
+.campus-body .campus-form.is-complete:before{content:"QUEST ACCEPTED / PLAYER 01";color:#c3d891}
+.campus-body .registration-success-icon{font:clamp(42px,8vw,78px)/1 var(--px);color:#c3d891;text-shadow:5px 5px #354025;animation:registrationPop .4s steps(4,end)}
+.campus-body .campus-form.is-complete h3{font:700 clamp(28px,4vw,48px)/1.15 var(--pxd);color:var(--cream);margin:0}
+.campus-body .campus-form.is-complete p{font:16px/1.6 var(--pxd);color:#c9c2b6;margin:0}
+.campus-body .campus-form.is-complete a{justify-self:center;margin-top:8px}
+@keyframes registrationPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
 
 /* ---------- Footer ---------- */
 .campus-body .campus-footer{min-height:92px;border-top:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;color:#8a8379;font:8px/1.6 var(--px);letter-spacing:0;text-transform:uppercase}
@@ -286,7 +302,8 @@
   .campus-body .campus-apply-copy>p:not(.kicker){font-size:16px}
   .campus-body .apply-aside{margin-top:24px}
   .campus-body .campus-form-row{grid-template-columns:1fr;gap:20px}
-  .campus-body .radio-choice span{font-size:7px;padding:12px}
+  .campus-body .radio-choice span{font-size:6px;padding:12px 8px}
+  .campus-body .campus-form{padding:20px}
   .campus-body .campus-footer{flex-wrap:wrap;gap:10px 16px;padding:18px 0;font-size:7px}
   .campus-body .campus-footer>span:nth-child(2){display:none}
   .campus-body .lane-mascot{right:4px;top:72px;width:56px}
