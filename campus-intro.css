@@ -1,0 +1,117 @@
+html:has(.game-intro[open]) { overflow: hidden; }
+.game-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  color: #fff1ce;
+  background: #17101c;
+}
+.game-intro::backdrop { background: #17101c; }
+.game-room {
+  position: absolute;
+  width: min(max(100vw, 128dvh), 169dvh);
+  aspect-ratio: 480 / 300;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+.game-room canvas { display: block; width: 100%; image-rendering: pixelated; }
+.crt {
+  position: absolute;
+  inset: 15.6667% 32.0833% 42.6667%;
+  border-radius: 6% / 9%;
+  overflow: hidden;
+  background: #0e0e14;
+  box-shadow: 0 0 3cqw #ff7d2633;
+}
+.crt-display {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background: linear-gradient(#260d2888, #30101b77 35%, #120c19aa 62%), url("assets/campus-world.svg") center / cover;
+  image-rendering: pixelated;
+}
+.crt-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #170d1c24 3px 4px);
+  box-shadow: inset 0 0 2cqw #120c1ba6;
+}
+.crt h2 {
+  color: #fff2bc;
+  text-align: center;
+  font: 400 4.6cqw/1.2 var(--px);
+  letter-spacing: -.05em;
+  margin: 0;
+  text-shadow: 0 -.17cqw #351327, -.17cqw 0 #351327, .17cqw 0 #351327, .25cqw .32cqw #9d3015, .46cqw .54cqw #351327;
+}
+.crt h2 span { display: block; font-size: 2.25cqw; text-transform: uppercase; letter-spacing: .2em; }
+.game-options { display: grid; width: 61%; gap: .55cqw; }
+.game-intro button {
+  cursor: pointer;
+  color: #fff1ce;
+  background: #1b111d;
+  font: 400 1.46cqw/1.3 var(--px);
+  text-transform: uppercase;
+  min-height: 4.5cqw;
+  border: .2cqw solid #d98a5a;
+}
+.game-options button { position: relative; box-shadow: .32cqw .32cqw #140c16; }
+.game-options button:is(:hover,:focus-visible),
+.game-options:not(:hover):not(:has(:focus-visible)) button:first-child {
+  background: #ff8126;
+  color: #24121a;
+  border-color: #ffe29e;
+  outline: none;
+}
+.game-options button:is(:hover,:focus-visible)::before,
+.game-options:not(:hover):not(:has(:focus-visible)) button:first-child::before {
+  content: "";
+  position: absolute;
+  left: -2.3cqw;
+  top: 50%;
+  translate: 0 -50%;
+  border: .8cqw solid transparent;
+  border-left: 1.2cqw solid #ffe6a1;
+}
+.power-light { position: absolute; top: 61%; left: 66%; width: 1%; height: 1%; background: #b4f872; box-shadow: 0 0 8px #c4ff7c; }
+.game-intro .skip-intro {
+  position: absolute;
+  right: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #996048;
+  font: 13px var(--mono);
+}
+@media (max-aspect-ratio: 1/1) {
+  .game-room { width: min(215vw, 150dvh); }
+  .game-options button { min-height: max(40px, 4.5cqw); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-intro[open] .crt-display { animation: crt-start 1.25s ease-out both; }
+  .game-intro[open] .power-light { animation: power-on .26s steps(1) both; }
+  .game-intro[open] .game-options { animation: load-menu .32s 1s steps(5) both; }
+}
+@keyframes power-on { from { opacity: 0; } }
+@keyframes crt-start {
+  0%, 22% { transform: scale(0); }
+  32% { transform: scale(.06,.018); filter: brightness(8); }
+  46% { transform: scale(1,.018); filter: brightness(6); }
+  65% { transform: scale(1,1); filter: brightness(2); }
+  80% { filter: brightness(.8); }
+  100% { filter: brightness(1); }
+}
+@keyframes load-menu { from { opacity: 0; translate: 0 1cqw; } }

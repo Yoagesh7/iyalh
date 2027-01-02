@@ -2,23 +2,39 @@ const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
-menu?.addEventListener('click', () => {
-  nav.classList.toggle('is-open');
-  const open = nav.classList.contains('is-open');
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  if (open) {
-    nav.style.cssText = 'display:flex;position:absolute;top:72px;left:0;right:0;background:#ff6508;color:#17110d;border-bottom:1px solid rgba(23,17,13,.2);padding:22px;flex-direction:column;align-items:flex-start;gap:20px;';
-  } else {
-    nav.removeAttribute('style');
+if (menu && nav) {
+  // Earlier pages used two bars without a text label.
+  let label = menu.querySelector('span');
+  if (!label) {
+    label = document.createElement('span');
+    label.textContent = 'Menu';
+    menu.replaceChildren(label, document.createElement('i'));
   }
-});
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  nav.removeAttribute('style');
-  menu?.setAttribute('aria-expanded', 'false');
-  menu?.setAttribute('aria-label', 'Open menu');
-}));
+  const compact = window.matchMedia('(max-width: 1100px)');
+  const setOpen = open => {
+    nav.classList.toggle('is-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menu.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('is-open') && !event.target.closest('header.nav')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (nav.classList.contains('is-open') && !event.target.closest('header.nav')) setOpen(false);
+  });
+  compact.addEventListener('change', () => setOpen(false));
+}
 
 const revealItems = document.querySelectorAll('.statement, .model, .full-works, .journey, .manifesto, .contact, .about-page-story, .about-beliefs, .about-page-cta, .service-card, .work-grid article, .journey-steps article, .network-card, .belief-grid article');
 revealItems.forEach(item => item.classList.add('reveal'));

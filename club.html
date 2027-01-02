@@ -6,7 +6,8 @@
   <title>How college clubs work | iyalh Campus</title>
   <meta name="description" content="Explore an iyalh student club meetup, see what members and ambassadors do, and follow a sample campus project.">
   <link rel="canonical" href="https://iyalh.me/club.html">
-  <link rel="icon" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/iyalh-icon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/iyalh-icon-180.png">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&amp;family=Manrope:wght@400;800&amp;family=Space+Grotesk:wght@700&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="campus.css">
@@ -16,10 +17,15 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="nav shell">
     <a class="brand" href="index.html" aria-label="iyalh home"><span class="brand-name">iyalh<span class="brand-dot">.</span></span><span class="brand-line">Innovate your growth</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="students.html">Campus</a><a href="students.html#roadmap">Roadmap</a><a href="#meetup">Meetups</a><a href="students.html#apply">Apply ↘</a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav id="main-menu" class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="students.html">Campus</a>
+      <a href="students.html#roadmap">Roadmap</a>
+      <a href="club.html" aria-current="page">Club guide</a>
+      <a href="students.html#paths">Choose a role</a>
+      <a href="students.html#apply">Apply ↘</a>
     </nav>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <main class="guide shell">
     <section class="guide-intro">
@@ -54,6 +60,7 @@
       <article class="guide-row"><span class="section-index">P3</span><h3>Faculty advisers</h3><p>Some colleges ask a faculty member to guide the club. They can help students understand campus rules and get approval for events.</p></article>
       <a class="button button-orange" href="students.html#paths">Choose your path ↗</a>
     </section>
+    <p class="shell"><a class="guide-link" href="#meetup">Jump to meetups ↑</a></p>
   </main>
   <footer class="campus-footer shell"><a class="brand" href="index.html"><span class="brand-name">iyalh<span class="brand-dot">.</span></span></a><a class="guide-link" href="students.html#roadmap">Back to the roadmap ↗</a><span>© <span id="year"></span> IYALH</span></footer>
   <script src="script.js"></script>

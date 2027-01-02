@@ -8,8 +8,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#100f0d" />
   <link rel="canonical" href="https://iyalh.me/students.html" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/iyalh-icon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/iyalh-icon-180.png">
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="iyalh" />
   <meta property="og:locale" content="en_US" />
@@ -63,28 +63,57 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="campus.css" />
-  <link rel="stylesheet" href="roadmap.css" />
+  <link rel="stylesheet" href="style.css?v=forest" />
+  <link rel="stylesheet" href="campus.css?v=forest" />
+  <link rel="stylesheet" href="roadmap.css?v=forest" />
+  <link rel="stylesheet" href="campus-intro.css" />
 </head>   
 <body class="campus-body">
+  <dialog class="game-intro" aria-labelledby="game-title">
+    <div class="game-room">
+      <canvas width="480" height="300" aria-hidden="true"></canvas>
+      <div class="crt">
+        <div class="crt-display">
+          <h2 id="game-title">IYALH <span>Campus</span></h2>
+          <div class="game-options">
+            <button type="button" autofocus>New game</button>
+            <button type="button" data-map>Map</button>
+          </div>
+        </div>
+      </div>
+      <i class="power-light" aria-hidden="true"></i>
+    </div>
+    <button class="skip-intro" type="button">Skip intro ↗</button>
+  </dialog>
+  <script src="campus-intro.js?v=zoom"></script>
   <div class="scroll-progress" aria-hidden="true"></div><div class="noise"></div>
   <header class="nav shell">
     <a class="brand" href="index.html" aria-label="iyalh home"><span class="brand-name">iyalh<span class="brand-dot">.</span></span><span class="brand-line">Innovate your growth</span></a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="about.html">About iyalh</a><a href="#roadmap">Roadmap</a><a href="club.html">How clubs work</a><a href="#paths">Paths</a><a href="#apply">Apply <span>↘</span></a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav id="main-menu" class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="club.html">Club guide</a>
+      <a href="#paths">Choose a role</a>
+      <a href="#apply">Apply ↘</a>
     </nav>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <main>
     <section class="campus-hero shell">
       <div class="campus-hero-copy">
         <p class="section-index"><span class="campus-pulse"></span> IYALH CAMPUS / FOR STUDENTS</p>
-        <h1>Your next<br>chapter is <em>you.</em></h1>
-        <p class="campus-lead">Explore IYALH Campus, a proposed student entrepreneurship initiative for student ventures and campus services with faculty approval. <a class="founder-guide-link" href="startup-guides.html">Read the founder guides ↗</a></p>
-        <a class="button button-orange" href="#apply">Find your thing <span>↓</span></a>
+        <h1 tabindex="-1">Build ideas<br><em>on campus.</em></h1>
+        <p class="campus-lead">Meet other student founders, test a venture or help organise a campus service. IYALH Campus is a proposed programme. Activities at your college need faculty approval.</p>
+        <div class="campus-actions">
+          <a class="button button-orange" href="#apply">Apply to join <span aria-hidden="true">↘</span></a>
+          <a class="campus-map-link" href="#roadmap">Explore the roadmap ↓</a>
+          <a class="campus-map-link" href="#projects">Project ideas</a>
+        </div>
       </div>
-      <div class="campus-visual" aria-hidden="true"><div class="pixel-window"><span class="hero-mascot" aria-hidden="true"><img class="mascot-img" src="assets/tiger-mascot.png" alt="" width="732" height="935" decoding="async" /></span><div class="pixel-window-top"><span>iyalh_campus.exe</span><b>_ □ ×</b></div><div class="pixel-window-body"><span class="pixel-status">● ONLINE / READY</span><strong>LEVEL<br>UP<span>_</span></strong><div class="pixel-progress"><i></i></div><small>YOUR PEOPLE · YOUR PACE</small></div></div><span class="pixel-chip chip-a">BUILD<br>MODE</span><span class="pixel-chip chip-b">LVL 01<br>START</span><i class="pixel-block block-a"></i><i class="pixel-block block-b"></i><i class="pixel-block block-c"></i><span class="pixel-coord">CAMPUS / 001</span></div>
+      <div class="campus-lake" role="img" aria-label="The IYALH tiger fishing from a wooden bridge over a lake">
+        <canvas width="256" height="142"></canvas>
+      </div>
     </section>
     <section class="campus-roadmap shell" id="roadmap" aria-label="Club roadmap"></section>
     <section class="campus-perks shell" id="perks" aria-labelledby="perks-title">
@@ -132,6 +161,26 @@
       </div>
     </section>
 
+    <section class="field-notes shell" id="projects" aria-labelledby="project-title">
+      <div>
+        <h2 id="project-title">Pick a<br><em>project.</em></h2>
+        <a href="club.html">How clubs work ↗</a><br><a href="startup-guides.html">Founder guides ↗</a>
+      </div>
+      <div>
+        <details open>
+          <summary>Build a campus swap shelf</summary>
+          <p>Ask classmates which books or tools they only need for a term. Make a sample catalogue with five items and sketch how borrowing and returns would work. Get faculty approval before opening the shelf.</p>
+        </details>
+        <details>
+          <summary>Design a faster canteen queue</summary>
+          <p>With permission, time a lunch queue without recording names. Draw a new pickup flow, test it with classmates and compare the waiting times. Share your findings with the canteen team.</p>
+        </details>
+        <details>
+          <summary>Host a student demo hour</summary>
+          <p>Ask a faculty coordinator for a room and a time. Invite three teams to show one prototype each. Give every team five minutes to present and five minutes to hear what students would change.</p>
+        </details>
+      </div>
+    </section>
     <section class="campus-paths shell" id="paths">
       <span class="lane-mascot" aria-hidden="true"><img class="mascot-img" src="assets/tiger-mascot.png" alt="" width="732" height="935" decoding="async" /></span>
       <div class="section-index">02 / PICK YOUR LANE</div>
@@ -194,9 +243,11 @@
     </section>
     <footer class="campus-footer shell"><a class="brand" href="index.html"><span class="brand-name">iyalh<span class="brand-dot">.</span></span></a><span class="footer-tagline"><img class="mascot-img footer-mascot" src="assets/tiger-mascot.png" alt="" width="732" height="935" decoding="async" />Curious looks good on you.</span><span>© <span id="year"></span> IYALH</span></footer>
   </main>
-  <script src="script.js"></script>
-  <script src="roadmap.js"></script>
-  <script src="students.js"></script>
+  <script src="script.js?v=forest"></script>
+  <script src="fishing.js"></script>
+  <script src="roadmap.js?v=forest"></script>
+  <script src="forest.js?v=flow"></script>
+  <script src="students.js?v=registration-email"></script>
   <script src="campus-quote.js"></script>
 </body>
 </html>

@@ -8,16 +8,23 @@
   aspect-ratio: 400 / 260;
   width: 100%;
   align-self: center;
-  background: #321b16 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20260%22%20preserveAspectRatio%3D%22none%22%20shape-rendering%3D%22crispEdges%22%3E%3Cdefs%3E%20%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23772d25%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23ff6508%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffba66%22%2F%3E%3C%2FlinearGradient%3E%20%3Cpattern%20id%3D%22lights%22%20width%3D%228%22%20height%3D%2210%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%23f57429%22%20d%3D%22M2%202h3v4H2z%22%2F%3E%3C%2Fpattern%3E%20%3Cpattern%20id%3D%22grass%22%20width%3D%2247%22%20height%3D%2232%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20fill%3D%22%23532a1e%22%20d%3D%22M5%2010h4v2H5zM29%2023h2v3h-2zM32%2021h2v4h-2zM16%2030h5v1h-5z%22%2F%3E%3C%2Fpattern%3E%20%3Cg%20id%3D%22tree%22%3E%3Cpath%20fill%3D%22%23160f10%22%20d%3D%22M-2%200v-9h-12v-4h4v-5h4v-3h-5v-4h4v-5h3v-6h2v-6h4v6h2v6h3v5h4v4H6v3h4v5h4v4H2v9z%22%2F%3E%3Cpath%20fill%3D%22%2381371e%22%20d%3D%22M-2-40h2v9h-3v5h-4v-3h3v-6h2zM-4-20h3v4h-4v4h-5v-2h3v-4h3z%22%2F%3E%3C%2Fg%3E%20%3Cg%20id%3D%22star%22%20fill%3D%22%23ffe2a6%22%3E%3Cpath%20d%3D%22M0-3h1v6H0zM-2%200h5v1h-5z%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h400v124H0z%22%2F%3E%3Cpath%20fill%3D%22%23ffdc93%22%20d%3D%22M178%2016h26v4h9v5h6v7h5v9h4v17h-74V41h4v-9h5v-7h6v-5h9zM154%2061h74v6h-74zM158%2070h66v5h-66zM163%2079h56v4h-56z%22%2F%3E%3Cpath%20fill%3D%22%23ff974a%22%20d%3D%22M0%2033h33v-4h22v4h16v4H0zM233%2043h41v-5h20v5h27v3h-88zM96%2048h57v2H96zM340%2015h60v3h-60z%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%2284%22%20y%3D%2218%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22132%22%20y%3D%2229%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22278%22%20y%3D%2213%22%2F%3E%3Cuse%20href%3D%22%23star%22%20x%3D%22371%22%20y%3D%2236%22%2F%3E%3Cpath%20fill%3D%22%23ad4321%22%20d%3D%22M0%2051h18v7h11v7h12v7h14v7h26v-8h8v-8h10v-8h10v6h10v7h10v7h12v7h77v-8h15v-7h10v-7h12v-6h12v9h11v8h15v7h42v-7h17v-8h14v-7h16v-8h18v80H0z%22%2F%3E%3Cpath%20fill%3D%22%235b251d%22%20d%3D%22M0%2091h70V77h15V66h16v31h9V80h15V70h20v28h6V82h12v-7h5V63h4v12h6v7h14v16h23V88h15V75h18v21h12V80h16v-8h10V59h2v13h9v21h8V80h17V65h24v21h54v45H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23lights)%22%20d%3D%22M80%2079h19v20H80zM128%2075h13v18h-13zM158%2085h28v15h-28zM232%2078h13v18h-13zM279%2076h16v18h-16zM325%2070h17v17h-17z%22%2F%3E%3Cpath%20fill%3D%22%23321b16%22%20d%3D%22M0%2086h35v8h48v7h40v5h137v-6h61v-8h43v-9h36v177H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23grass)%22%20d%3D%22M0%20110h400v150H0z%22%2F%3E%3Cpath%20fill%3D%22%231e1311%22%20d%3D%22M0%20117h21v10h8v27h-9v26h13v26h12v21h45v14h82v-8h60v9h74v-14h41v-16h33v-31h20v79H0z%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%225%22%20y%3D%22111%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%2222%22%20y%3D%22122%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22389%22%20y%3D%22114%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22373%22%20y%3D%22122%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%2212%22%20y%3D%22207%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22104%22%20y%3D%22177%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22120%22%20y%3D%22183%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22285%22%20y%3D%22237%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22301%22%20y%3D%22242%22%2F%3E%3Cuse%20href%3D%22%23tree%22%20x%3D%22384%22%20y%3D%22223%22%2F%3E%3Cpath%20fill%3D%22%23ff6508%22%20d%3D%22M9%20246h28v3H9zM36%20251h51v2H36zM325%20245h42v2h-42zM374%20238h26v3h-26z%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  background: #184639;
+}
+.forest-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
 }
 .landscape svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#180f0c;stroke-width:13}
 .stop:nth-of-type(5)[aria-pressed=false] span{top:auto;bottom:calc(100% + 6px)}
-.landscape use:first-of-type{stroke:#ff8c40}
-.landscape use:last-of-type{stroke:#542315}
-.stop{position:absolute;transform:translate(-50%,-50%);width:48px;height:44px;background:var(--cream);border:3px solid #17100e;color:#17100e;font:12px var(--px);cursor:pointer;box-shadow:0 4px #17100e}
+.stop{position:absolute;transform:translate(-50%,-50%);width:48px;height:44px;background:var(--level-color);border:3px solid #17100e;color:#17100e;font:12px var(--px);cursor:pointer;box-shadow:0 4px #17100e}
 .stop span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#17100e;color:var(--cream);padding:3px 9px;font:600 18px/1.1 var(--pxd)}
-.stop:hover,.stop[aria-pressed=true]{background:var(--orange);outline:2px solid var(--cream)}
-.stop[aria-pressed=true] span{color:var(--orange)}
+.stop:hover,.stop:focus-visible,.stop[aria-pressed=true]{outline:3px solid var(--cream);outline-offset:2px}
+.stop span{color:var(--level-color)}
+.stop[aria-pressed=true] span{background:var(--level-color);color:#151124}
+.campus-roadmap .brief .section-index{color:var(--active-level)}
 .player, .rival {
   position: absolute;
   pointer-events: none;

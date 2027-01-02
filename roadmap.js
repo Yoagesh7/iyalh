@@ -6,16 +6,26 @@ const levels = [
   ['Show', 'Show your work', 'Give a short demo. Share what worked, where you got stuck and what you changed after hearing feedback.'],
   ['Lead', 'Lead a session', 'Help a new member get started or host a workshop. If you want to organise activities across campus, explore the Ambassador path.']
 ];
+const levelColors = ['#ff9950', '#5de4cb', '#ffda63', '#70c6ff', '#c5a0ff', '#ff91bc'];
 const map = document.querySelector('#roadmap');
 map.innerHTML = `
-  <div class="section-index">IYALH STUDENT CLUB / WORLD 01</div>
+  <div class="section-index">IYALH STUDENT CLUB / FOREST TRAIL</div>
   <div class="campus-section-head"><h2>Club <em>roadmap.</em></h2><p>Pick a checkpoint to see what you can do in the club.<br><a class="guide-link" href="club.html">How clubs work in college ↗</a></p></div>
   <div class="world">
     <div class="landscape">
+      <canvas class="forest-art" width="400" height="260" aria-hidden="true"></canvas>
       <svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="route-colors" x1="0" y1="1" x2="0.28" y2="0">
+            <stop stop-color="${levelColors[0]}"/>
+            <stop offset=".42" stop-color="${levelColors[1]}"/>
+            <stop offset=".74" stop-color="${levelColors[3]}"/>
+            <stop offset="1" stop-color="${levelColors[4]}"/>
+          </linearGradient>
+        </defs>
         <path id="trail" d="M18 200H56H130V183H200H259V200H344V150H309V107H344H246V118H200H150V107H56"/>
-        <use href="#trail" stroke="#ff8c40" stroke-width="8"/>
-        <use href="#trail" stroke="#542315" stroke-width="2" stroke-dasharray="4 4"/>
+        <use href="#trail" stroke="url(#route-colors)" stroke-width="8"/>
+        <use href="#trail" stroke="#281c40" stroke-width="2" stroke-dasharray="4 4"/>
       </svg>
       ${levels.map(([label,title],i)=>`<button type="button" class="stop" aria-label="Level ${i+1}, ${title}" style="left:${[14,50,86,86,50,14][i]}%;top:${[77,70.4,77,41.2,45.4,41.2][i]}%">0${i+1}<span>${label}</span></button>`).join('')}
       <span class="player" aria-hidden="true"><i class="tiger-runner"></i></span>
@@ -88,9 +98,12 @@ function visit(index, animate = true) {
   frame = requestAnimationFrame(advance);
 }
 const [previous, next] = map.querySelectorAll('.level-controls button');
+nodes.forEach((node, index) => node.style.setProperty('--level-color', levelColors[index]));
+
 let current = 0;
 function showLevel(index, animate = true) {
   current = index;
+  map.style.setProperty('--active-level', levelColors[index]);
   nodes.forEach((node,i) => node.setAttribute('aria-pressed', String(i === index)));
   visit(index, animate);
   map.querySelector('.brief .section-index').textContent = 'LEVEL 0' + (index + 1) + ' / 06';
@@ -109,9 +122,9 @@ if ('IntersectionObserver' in window) {
     entrance.disconnect();
     if (sequence === 1 && !reducedMotion.matches) {
       distance = 0;
-      visit(0);
+      visit(current);
     }
   });
   entrance.observe(map.querySelector('.landscape'));
 }
-reducedMotion.addEventListener('change', () => visit(current, false));
+reducedMotion.addEventListener('change', () => showLevel(current, false));

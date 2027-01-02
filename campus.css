@@ -330,3 +330,14 @@
   .campus-body .quote-block p.quote-slide{transition:none}
   .campus-body .quote-block p.quote-slide{transform:none}
 }
+.campus-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.campus-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.campus-map-link { color: var(--cream); text-underline-offset: 5px; }
+.campus-body .campus-hero .campus-lead { font-family: Manrope, Arial, sans-serif; line-height: 1.65; }
+@media (max-width: 750px) {
+  .campus-body .campus-hero.shell { gap: 30px; }
+}
+
+.campus-lake { min-width: 0; align-self: center; }
+.campus-lake canvas { transform: scaleX(-1); display: block; width: 100%; image-rendering: pixelated; }
+.campus-hero h1[tabindex="-1"]:focus { outline: none; }
