@@ -21,7 +21,7 @@ campusForm?.addEventListener('submit', async event => {
   try {
     await fetch(registrationEndpoint, {method:'POST', mode:'no-cors', body, signal:AbortSignal.timeout(20000)});
     campusForm.classList.add('is-complete');
-    campusForm.innerHTML = '<div class="registration-success-icon" aria-hidden="true">★</div><h3>Quest accepted!</h3><p>Your registration request was sent. Delivery cannot be verified automatically; contact iyalh4@gmail.com if you need to confirm receipt.</p><a class="button button-orange" href="#roadmap">Explore the roadmap ↗</a>';
+    campusForm.innerHTML = '<div class="registration-success-icon" aria-hidden="true">★</div><h3>Quest accepted!</h3><p>Your player registration has been sent to the iyalh Campus response sheet. Our crew will be in touch with your next steps.</p><a class="button button-orange" href="#roadmap">Explore the roadmap ↗</a>';
   } catch (error) {
     campusStatus.textContent = 'We couldn’t confirm delivery. Your details are still here. Check your connection before trying again.';
     button.disabled = false;

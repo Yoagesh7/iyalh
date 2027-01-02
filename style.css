@@ -429,3 +429,19 @@ h1{font-size:clamp(72px,8vw,116px);line-height:.88;letter-spacing:-.085em;margin
 .planet .planet-ring text{font:500 17px var(--mono);letter-spacing:.1em;fill:#fff2df;text-transform:uppercase}
 @media(max-width:750px){.planet .planet-ring{width:196%}}
 
+.founder-guide-link { color: var(--orange); text-underline-offset: .22em; }
+.founder-guides main { max-width: 800px; padding-block: clamp(48px, 7vw, 100px); }
+.founder-guides h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1; letter-spacing: -.045em; margin: 0 0 24px; }
+.founder-guides main p { font-size: 18px; line-height: 1.7; color: #cec9c0; max-width: 66ch; }
+.founder-guides main nav { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 36px 0; }
+.founder-guides main nav a { color: var(--orange); text-underline-offset: 5px; }
+.founder-guides article { border-top: 1px solid var(--line); padding: 24px 0; scroll-margin-top: 20px; }
+.founder-guides article h2 { font-size: clamp(26px, 4vw, 42px); line-height: 1.15; }
+@media (prefers-reduced-motion: no-preference) {
+  main > section:first-of-type h1, .founder-guides h1 { animation: iyalh-title-arrive .55s ease-out; }
+  .landscape use:last-of-type { animation: iyalh-trail-flow 1s linear 4; }
+  .stop[aria-pressed="true"] { animation: iyalh-checkpoint .36s ease-out; }
+}
+@keyframes iyalh-title-arrive { from { opacity: .25; translate: 0 12px; } }
+@keyframes iyalh-trail-flow { to { stroke-dashoffset: -16; } }
+@keyframes iyalh-checkpoint { 50% { scale: 1.08; } }

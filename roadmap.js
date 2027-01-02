@@ -13,12 +13,13 @@ map.innerHTML = `
   <div class="world">
     <div class="landscape">
       <svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true">
-        <path id="trail" d="M56 200H130V183H200H259V200H344V150H309V107H344H246V118H200H150V107H56"/>
+        <path id="trail" d="M18 200H56H130V183H200H259V200H344V150H309V107H344H246V118H200H150V107H56"/>
         <use href="#trail" stroke="#ff8c40" stroke-width="8"/>
         <use href="#trail" stroke="#542315" stroke-width="2" stroke-dasharray="4 4"/>
       </svg>
       ${levels.map(([label,title],i)=>`<button type="button" class="stop" aria-label="Level ${i+1}, ${title}" style="left:${[14,50,86,86,50,14][i]}%;top:${[77,70.4,77,41.2,45.4,41.2][i]}%">0${i+1}<span>${label}</span></button>`).join('')}
-      <img class="player" src="assets/tiger-mascot.png" alt="">
+      <span class="player" aria-hidden="true"><i class="tiger-runner"></i></span>
+      <span class="rival" aria-hidden="true" hidden><img src="assets/map-monster.svg" alt=""><i></i></span>
     </div>
     <div class="brief">
       <div aria-live="polite"><div class="section-index"></div><h3></h3><p></p></div>
@@ -28,13 +29,70 @@ map.innerHTML = `
   </div>`;
 const nodes = [...map.querySelectorAll('.stop')];
 const player = map.querySelector('.player');
+const trail = map.querySelector('#trail');
+const rival = map.querySelector('.rival');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Distances along the same SVG trail used to draw the route.
+const checkpoints = [38, 199, 360, 523, 678, 833];
+let distance = 0;
+let frame = 0;
+let sequence = 0;
+
+function place(actor, point) {
+  actor.style.left = (point.x / 4) + '%';
+  actor.style.top = (point.y / 2.6) + '%';
+}
+
+function visit(index, animate = true) {
+  cancelAnimationFrame(frame);
+  const visitId = ++sequence;
+  const start = distance;
+  const end = checkpoints[index];
+  const destination = trail.getPointAtLength(end);
+  const facing = destination.x > 300 ? -1 : 1;
+  place(rival, destination);
+  rival.style.setProperty('--side', facing);
+  player.style.setProperty('--side', facing);
+  rival.classList.remove('hit');
+  player.classList.remove('running', 'striking');
+  rival.hidden = !animate || reducedMotion.matches;
+  if (rival.hidden) {
+    distance = end;
+    place(player, destination);
+    return;
+  }
+  const duration = Math.min(3500, Math.abs(end - start) * 7);
+  const began = performance.now();
+  player.classList.add('running');
+  function advance(now) {
+    const progress = duration ? Math.min(1, (now - began) / duration) : 1;
+    const before = trail.getPointAtLength(distance);
+    distance = start + (end - start) * progress;
+    const point = trail.getPointAtLength(distance);
+    if (point.x !== before.x) player.style.setProperty('--side', Math.sign(point.x - before.x));
+    place(player, point);
+    if (progress < 1) {
+      frame = requestAnimationFrame(advance);
+      return;
+    }
+    player.style.setProperty('--side', facing);
+    player.classList.remove('running');
+    player.classList.add('striking');
+    rival.classList.add('hit');
+    setTimeout(() => {
+      if (sequence !== visitId) return;
+      rival.hidden = true;
+      player.classList.remove('striking');
+    }, 750);
+  }
+  frame = requestAnimationFrame(advance);
+}
 const [previous, next] = map.querySelectorAll('.level-controls button');
 let current = 0;
-function showLevel(index) {
+function showLevel(index, animate = true) {
   current = index;
   nodes.forEach((node,i) => node.setAttribute('aria-pressed', String(i === index)));
-  player.style.left = nodes[index].style.left;
-  player.style.top = nodes[index].style.top;
+  visit(index, animate);
   map.querySelector('.brief .section-index').textContent = 'LEVEL 0' + (index + 1) + ' / 06';
   map.querySelector('.brief h3').textContent = levels[index][1];
   map.querySelector('.brief p').textContent = levels[index][2];
@@ -44,4 +102,16 @@ function showLevel(index) {
 nodes.forEach((node,i) => node.addEventListener('click', () => showLevel(i)));
 previous.onclick = () => showLevel(current - 1);
 next.onclick = () => showLevel((current + 1) % levels.length);
-showLevel(0);
+showLevel(0, false);
+if ('IntersectionObserver' in window) {
+  const entrance = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    entrance.disconnect();
+    if (sequence === 1 && !reducedMotion.matches) {
+      distance = 0;
+      visit(0);
+    }
+  });
+  entrance.observe(map.querySelector('.landscape'));
+}
+reducedMotion.addEventListener('change', () => visit(current, false));
